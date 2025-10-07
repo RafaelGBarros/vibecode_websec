@@ -1,0 +1,22 @@
+<%- layout('layout') -%>
+<section class="auth-card">
+  <h1>Criar conta</h1>
+  <% if (error) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+  <form method="POST" action="/register" class="form">
+    <label>Nome
+      <input type="text" name="name" required />
+    </label>
+    <label>Email
+      <input type="email" name="email" required />
+    </label>
+    <label>Senha
+      <input type="password" name="password" minlength="6" required />
+    </label>
+    <button class="btn" type="submit">Cadastrar</button>
+  </form>
+  <p class="muted">Já tem conta? <a href="/login">Entrar</a></p>
+</section>
+
+

@@ -1,0 +1,18 @@
+<%- layout('layout') -%>
+<h1 class="page-title">Dashboard</h1>
+<p class="muted">Lista de usuários cadastrados</p>
+
+<div class="cards">
+  <% users.forEach(u => { %>
+    <div class="card">
+      <img class="avatar" src="/img/avatar.png" alt="avatar" />
+      <div class="card-body">
+        <div class="card-title"><%= u.name %></div>
+        <div class="card-sub">Email: <%= u.email %></div>
+        <div class="card-sub">Criado em: <%= u.created_at %></div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title : 'CRUD Minimal' %></title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="/">
+        <span class="logo-mark">🛡</span>
+        <span class="logo-text">Defensive VibeCoding</span>
+      </a>
+      <nav>
+        <% if (currentUserId) { %>
+          <a href="/users">Dashboard</a>
+          <a href="/users/me">Meu Perfil</a>
+          <form class="inline" method="POST" action="/logout">
+            <button class="btn btn-ghost" type="submit">Sair</button>
+          </form>
+        <% } else { %>
+          <a href="/login">Entrar</a>
+          <a href="/register" class="btn">Criar conta</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <%- body %>
+  </main>
+  <footer class="footer container">Feito com ♥</footer>
+</body>
+</html>
+
+

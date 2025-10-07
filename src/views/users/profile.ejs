@@ -1,0 +1,31 @@
+<%- layout('layout') -%>
+<h1 class="page-title">Meu Perfil</h1>
+<div class="profile">
+  <img class="avatar lg" src="/img/avatar.png" alt="avatar" />
+  <div class="profile-body">
+    <% if (error) { %>
+      <div class="alert error"><%= error %></div>
+    <% } %>
+    <% if (success) { %>
+      <div class="alert success"><%= success %></div>
+    <% } %>
+    <form method="POST" action="/users/me" class="form">
+      <label>Nome
+        <input type="text" name="name" value="<%= user.name %>" />
+      </label>
+      <label>Email
+        <input type="email" name="email" value="<%= user.email %>" />
+      </label>
+      <label>Nova senha (opcional)
+        <input type="password" name="password" minlength="6" />
+      </label>
+      <button class="btn" type="submit">Salvar</button>
+    </form>
+    <form method="POST" action="/users/me/delete" onsubmit="return confirm('Tem certeza que deseja excluir sua conta? Esta ação é irreversível.');">
+      <button class="btn danger" type="submit">Excluir conta</button>
+    </form>
+  </div>
+  
+</div>
+
+
